@@ -5,7 +5,7 @@
 > **꼭!! 꼭!!** 필요한 기능들을 모아~~ 모아~~
 
 
-**최신 버전 0.1.0.1** (2026-11-29) · [내려받기](https://github.com/x-khai/kkokkkok/releases/latest) · [버전별 바뀐 점](https://github.com/x-khai/kkokkkok/releases)
+**최신 버전 0.1.0.1** (2026-11-29) · [내려받기](https://github.com/x-khai/kkokkkok/releases/latest) · [📖 사용 설명서](https://x-khai.github.io/kkokkkok/guide/) · [버전별 바뀐 점](https://github.com/x-khai/kkokkkok/releases)
 
 꼭꼭은 Windows 트레이에 조용히 앉아서, 매일 손으로 띄우던 프로그램을 대신 켜 두고,
 떠오른 생각은 포스트잇 메모로, 챙겨야 할 일정은 달력으로 붙잡아 두는 작은 도우미예요.
@@ -73,7 +73,11 @@
 1. 위의 **내려받기**에서 `khai-kkokkkok.v….zip` 을 받아 원하는 폴더(예: `D:\tools\khai-kkokkkok`)에 풀어요
    — 나만 쓸 수 있는 폴더에 두세요. `config.yaml` 에 적은 명령은 로그인할 때마다 실행되므로, 다른 사람이 고칠 수 있는 폴더(공유 폴더 등)는 피해요
 2. `khai-kkokkkok.exe` 를 실행하면 트레이에 꼭꼭 아이콘이 생겨요 (Windows 10 · 11, 64비트)
+   — 처음 실행할 때 **"Windows의 PC 보호"** 파란 창이 뜨면 **추가 정보 → 실행** 을 눌러요. 꼭꼭은 개인이 만든 프로그램이라 Microsoft 에 등록된 게시자 서명이 없어서 뜨는 안내예요 (한 번만 — 업데이트로 받은 새 버전에는 뜨지 않아요).
+     zip 을 풀기 전에 zip 파일 오른쪽 클릭 → **속성 → 차단 해제** 를 체크하고 풀면 이 창 없이 바로 실행돼요
 3. 트레이 아이콘 → **실행 > 실행설정…** 에서 띄워 둘 프로그램을 추가하고, **설정 > Windows 시작 시 자동 실행**을 켜 두면 끝
+
+기능마다 그림을 곁들인 자세한 안내는 **[📖 사용 설명서](https://x-khai.github.io/kkokkkok/guide/)** 에 있어요.
 
 | 단축키 | 하는 일 |
 |---|---|
