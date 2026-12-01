@@ -12,6 +12,7 @@
 | **Ctrl+Alt+H** | 메모 모두 숨기기 · 다시 보이기 |
 | **Ctrl+Alt+B** | 다른 창 뒤에 숨은 메모를 모두 앞으로 |
 | **Ctrl+Alt+D** | 달력 |
+| **Ctrl+Alt+M** | 메모 관리자 (맨 앞에 떠 있으면 닫기) |
 | **Ctrl+Alt+A** | 영역 지정 캡처 → 메모에 첨부 |
 | **Ctrl+Alt+W** | 창 캡처 |
 | **Ctrl+Alt+F** | 전체 화면 캡처 |
@@ -75,6 +76,7 @@ hotkeys:
   toggleNotes: "Ctrl+Alt+H"
   frontNotes: "Ctrl+Alt+B"
   calendar: "Ctrl+Alt+D"
+  noteManager: "Ctrl+Alt+M"
   captureRegion: "Ctrl+Alt+A"
   captureWindow: "Ctrl+Alt+W"
   captureFull: "Ctrl+Alt+F"
