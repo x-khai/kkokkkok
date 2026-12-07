@@ -29,6 +29,8 @@
 | **Ctrl+W** | 메모 창 닫기 (파일은 그대로) |
 | **Ctrl+L** | 잠긴 메모를 지금 다시 잠그기 |
 | **Ctrl+V** | 붙여 넣기 (그림·파일이면 첨부) |
+| **Tab · Shift+Tab** | 2칸 들여쓰기 · 내어쓰기 (여러 줄을 고르면 함께) |
+| **Enter** | 줄 바꾸기 — 앞 줄의 들여쓰기를 그대로 이어요 |
 | **Alt+끌기 · Alt+Shift+화살표** | 세로 블럭 고르기 |
 
 ---
@@ -52,20 +54,70 @@
 꼭꼭 폴더의 `config.yaml` 에 설정이 모여 있어요. 대부분은 화면에서 바꿀 수 있지만, 직접 고치면 조금 더 세밀하게 맞출 수 있어요.
 고친 뒤에는 **설정 다시 불러오기**를 눌러 주세요.
 
+명령줄에서도 다시 불러올 수 있어요 (스크립트로 설정을 고친 뒤 등). 꼭꼭이 켜져 있어야 해요.
+
+```
+khai-kkokkkok.exe --reload        (Windows — 명령 프롬프트는 start /wait khai-kkokkkok.exe --reload)
+./khai-kkokkkok-linux --reload    (리눅스)
+```
+
+결과가 한 줄로 나오고, 끝 코드는 0 = 됨 · 1 = 꼭꼭이 실행 중이 아님 · 2 = 설정 파일 오류(지금 설정은 그대로) · 3 = 답이 없음 이에요.
+
+### 기능별 묶음
+
+설정은 기능마다 묶여 있어요 (`general` · `notes` · `capture` · `calendar` · `alarms` · `hosts` · `logTail` · `terminal` · `update` · `hotkeys` · `tasks`).
+
+```yaml
+calendar:
+  enabled: true
+  widget: false
+  popup: true
+```
+
+> 💡 예전 판의 한 줄짜리 설정(`calendarWidget: true` · `tasksEnabled: false` …)은 꼭꼭이 읽을 때 이 꼴로 옮겨 다시 써요. 옮기기 전 파일은 `config.yaml.bak` 으로 남아요.
+
+### 기능 켜기
+
+처음 설치하면 **메모만** 보여요. 다른 기능은 그 묶음의 `enabled` 를 `true` 로 바꾸고 **설정 다시 불러오기**를 누르면 트레이 메뉴에 생겨요. 다시 숨기려면 `false` 로 바꾸세요.
+
+| 설정 | 켜면 보이는 것 |
+|---|---|
+| `tasks.enabled` | **실행** 메뉴 — 맡긴 프로그램 띄워 두기 · 예약 실행 (`false` 면 작업도 돌리지 않아요) |
+| `calendar.enabled` | **달력** 메뉴 · 바탕화면 달력 · 트레이 달력 · 달력 단축키 |
+| `alarms.enabled` | **알람** 메뉴 (메모에 단 알람은 `false` 여도 울려요) |
+| `hosts.enabled` | **Hosts 관리** 메뉴 |
+| `logTail.enabled` | **Tail로 읽기 (로그)** 메뉴 · 탐색기 오른쪽 메뉴 |
+| `terminal.enabled` | **터미널 (SSH · SFTP · Telnet)** 메뉴 |
+
+```yaml
+tasks:
+  enabled: true
+calendar:
+  enabled: true
+```
+
+> 💡 이 값들이 없던 예전 `config.yaml` 을 쓰고 있었다면 지금처럼 모두 보여요.
+
+### 그 밖의 설정
+
 | 설정 | 뜻 | 기본값 |
 |---|---|---|
-| `tasks` | 맡긴 프로그램 목록 → [프로그램 실행 · 예약](run.md) | |
-| `notesEnabled` | 포스트잇 메모 기능 | `true` |
-| `noteSnapDistance` | 메모 자석이 붙는 거리 (픽셀, 0이면 끔) | `12` |
-| `noteDockBoxes` | 메모 그룹 | `true` |
-| `noteDockMax` | 한 그룹에 한꺼번에 보일 메모 수 | `10` |
-| `noteDockLeftGap` | 한 그룹으로 볼 왼쪽 끝 차이 (픽셀) | `24` |
-| `noteRemoteImages` | 메모 속 인터넷 그림을 불러와 보여 주기 | `false` |
-| `calendarWidget` | 바탕화면 달력 | |
-| `calendarPopup` | 트레이 달력 | `true` |
-| `startupNotice` | 켤 때 트레이 풍선으로 버전과 오늘 일정 알려 주기 | `true` |
-| `updateCheck` | 새 버전 자동 확인 | `true` |
-| `updateDev` | 개발판도 받기 | `false` |
+| `general.startupNotice` | 켤 때 트레이 풍선으로 버전과 오늘 일정 알려 주기 | `true` |
+| `notes.enabled` | 포스트잇 메모 기능 | `true` |
+| `notes.snapDistance` | 메모 자석이 붙는 거리 (픽셀, 0이면 끔) | `12` |
+| `notes.dockBoxes` | 메모 그룹 | `true` |
+| `notes.dockMax` | 한 그룹에 한꺼번에 보일 메모 수 | `10` |
+| `notes.dockLeftGap` | 한 그룹으로 볼 왼쪽 끝 차이 (픽셀) | `24` |
+| `notes.remoteImages` | 메모 속 인터넷 그림을 불러와 보여 주기 | `false` |
+| `capture.scrollPartHeight` | 스크롤 캡처 그림 한 장의 최대 높이 (픽셀) — 넘으면 다음 그림으로 이어서 | `30000` |
+| `capture.scrollMaxHeight` | 스크롤 캡처로 모두 합쳐 찍는 최대 높이 (픽셀) | `100000` |
+| `capture.scrollMaxSeconds` | 스크롤 캡처 한 번의 시간 한도 (초) | `180` |
+| `calendar.widget` | 바탕화면 달력 | |
+| `calendar.popup` | 트레이 달력 | `true` |
+| `logTail.explorerMenu` | 탐색기 · 파일 관리자 오른쪽 메뉴에 **Tail로 읽기** | `true` |
+| `update.check` | 새 버전 자동 확인 | `true` |
+| `update.dev` | 개발판도 받기 | `false` |
+| `tasks.list` | 맡긴 프로그램 목록 → [프로그램 실행 · 예약](run.md) | |
 | `hotkeys` | 단축키 바꾸기 (아래) | |
 
 ### 단축키 바꾸기
